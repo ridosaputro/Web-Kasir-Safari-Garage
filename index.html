@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Safari Garage POS</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#2c1810">
+<style>
+:root{--ink:#2a1d17;--mut:#8a7f78;--line:#ebe6df;--bg:#faf8f5;--acc:#2c1810;--hi:#b86b22;--bad:#b3392f;--ok:#2f7d4f}
+*{box-sizing:border-box}body{margin:0;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);height:100dvh;overflow:hidden}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+#app{height:100dvh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:6px;padding:8px 14px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+header img{height:28px}header nav{display:flex;gap:2px;flex:1;overflow-x:auto}
+header nav button{border:0;background:0;padding:6px 12px;border-radius:8px;color:var(--mut);white-space:nowrap}
+header nav button.on{background:var(--bg);color:var(--ink);font-weight:600}
+.pill{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 10px;font-size:12px}.pill.lo{color:var(--bad);border-color:var(--bad)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:5px}.dot.x{background:var(--bad)}
+main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 360px}main.one{display:block;overflow:auto;padding:20px;max-width:900px;width:100%;margin:auto}
+.L{display:flex;flex-direction:column;min-height:0}.bar{padding:12px 14px;display:flex;gap:8px;flex-wrap:wrap}
+.bar input{flex:1;min-width:160px}
+input,select{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 10px;width:100%}input:focus,select:focus{outline:2px solid var(--hi);outline-offset:-1px}
+.bar input{width:auto}#cats{display:flex;gap:6px;overflow-x:auto}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 12px;white-space:nowrap}.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.pg{flex:1;overflow:auto;padding:0 14px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;align-content:start}
+.pc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px}
+.pc:hover:not(:disabled){border-color:var(--hi)}.pc:disabled{opacity:.45;cursor:not-allowed}
+.pc img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;background:var(--bg);margin-bottom:4px}
+.pc span{color:var(--mut)}.pc i{font-style:normal;font-size:12px;color:var(--mut)}i.lo{color:var(--bad);font-weight:600}
+#cp{background:#fff;border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;padding:14px}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.lk{border:0;background:0;color:var(--mut);text-decoration:underline}
+#cl{flex:1;overflow:auto}.ci{display:grid;grid-template-columns:1fr auto 84px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.ci small{display:block;color:var(--mut)}.lt{text-align:right}
+.st{display:inline-flex;align-items:center;gap:8px}.st button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:#fff}
+.ctl{display:grid;grid-template-columns:110px 1fr;gap:8px;padding:10px 0;align-items:center}.ctl label{grid-column:1/3;color:var(--mut)}.ctl label input{width:auto}
+#tt .row:last-child{font-size:18px;font-weight:700;border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
+.row{display:flex;justify-content:space-between;padding:2px 0}.r2{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.acts{display:flex;gap:8px;margin-top:12px}.acts .b{flex:1}
+.b{border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px 14px}.b.p{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}.b.d{color:var(--bad)}.b:disabled{opacity:.4}
+.b.s{padding:5px 10px;font-size:13px}
+.mut{color:var(--mut)}.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+h3{margin:0 0 10px}h2{margin:18px 0 8px;font-size:15px}.badge{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}.badge.v{color:var(--bad)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}.kpi b{display:block;font-size:20px}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.set label{display:block;font-size:12px;color:var(--mut)}
+table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;text-align:left;border-bottom:1px solid var(--line)}td input{padding:5px 6px}
+#m:not(:empty){position:fixed;inset:0;background:rgba(42,29,23,.45);display:flex;align-items:center;justify-content:center;padding:14px;z-index:9}
+.mb{background:#fff;border-radius:14px;padding:18px;width:100%;max-width:400px;max-height:92dvh;overflow:auto;display:grid;gap:8px}
+.big{font-size:30px;font-weight:700}.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg button{flex:1;border:0;background:#fff;padding:9px 4px}.seg .on{background:var(--acc);color:#fff}
+.quick{display:flex;gap:6px;flex-wrap:wrap}#t{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--acc);color:#fff;padding:9px 16px;border-radius:99px;opacity:0;transition:.2s;pointer-events:none;z-index:20;max-width:90vw}#t.on{opacity:1}
+#rc{display:none}
+@media print{body>*:not(#rc){display:none!important}#rc{display:block;font:11px/1.25 monospace;width:58mm;white-space:pre;margin:0}body{overflow:visible;height:auto}}
+@media(max-width:820px){main{grid-template-columns:1fr;grid-template-rows:1fr 1fr}#cp{border-left:0;border-top:1px solid var(--line)}main.one{display:block}}
+</style></head><body>
+<div id="app"></div><div id="m"></div><div id="t"></div><pre id="rc"></pre>
+<script>
+const $=s=>document.querySelector(s),R=n=>'Rp'+Math.round(n).toLocaleString('id-ID'),nf=n=>Math.round(n).toLocaleString('id-ID'),
+esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
+tm=t=>new Date(t).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}),dts=t=>new Date(t).toLocaleString('id-ID',{dateStyle:'short',timeStyle:'short'}),
+day=t=>new Date(t).toLocaleDateString('sv'),K='sgpos1';
+const P0=[['americano','Americano','Kopi',21000,40],['caffe-latte','Caffé Latte','Kopi',24000,30],['palm-sugar-latte','Palm Sugar Latte','Kopi',25000,25],['cold-brew','Cold Brew','Kopi',23000,20],['mont-blanc','Mont Blanc','Kopi',27000,12],['iced-cappuccino','Iced Cappuccino','Kopi',22000,18],['beef-curry-croissant','Beef Curry Croissant','Bakery',21000,10],['apple-pie','Apple Pie','Bakery',24000,8],['croissant-butter','Croissant Butter','Bakery',25000,14],['cinnamon-rolls','Cinnamon Rolls','Bakery',23000,4],['pain-au-chocolate','Pain Au Chocolate','Bakery',27000,3]];
+let S=JSON.parse(localStorage.getItem(K)||'null')||{prod:P0.map(([id,name,cat,price,stock])=>({id,name,cat,price,stock,img:id+'.png'})),sales:[],held:[],shift:null,shifts:[],seq:1,set:{store:'Safari Garage',addr:'Est. Coffee & Bakehouse',tax:11,low:5,w:32,auto:true,pins:{kasir:'1111',admin:'2222'}}};
+const save=()=>localStorage.setItem(K,JSON.stringify(S));
+let U=null,tab='pos',q='',cat='',cart=[],d={t:'%',v:0},tx=true,PR=null,PY=null,RT=null,SP=null,rd='role=kasir',lg='kasir',rpD=day(Date.now());
+const toast=m=>{const t=$('#t');t.textContent=m;t.className='on';clearTimeout(t._);t._=setTimeout(()=>t.className='',2600)};
+const modal=h=>{$('#m').innerHTML=`<div class="mb">${h}</div>`},closeM=()=>$('#m').innerHTML='';
+function calc(items,dd,t){const sub=items.reduce((a,i)=>a+i.price*i.qty,0),disc=Math.round(dd.t=='%'?sub*Math.min(dd.v||0,100)/100:Math.min(dd.v||0,sub)),tax=t?Math.round((sub-disc)*S.set.tax/100):0;return{sub,disc,tax,total:sub-disc+tax}}
+const retQ=(s,id)=>(s.ret||[]).reduce((a,r)=>a+r.items.filter(i=>i.id==id).reduce((x,i)=>x+i.qty,0),0);
+const refs=s=>[...(s.ret||[]).map(r=>({...r,m:s.m})),...(s.void?[{amt:s.total,shift:s.void.shift,ts:s.void.ts,m:s.m}]:[])];
+function shS(id){const o={n:0,g:0,r:0,m:{tunai:0,qris:0,kartu:0}};S.sales.forEach(s=>{if(s.shift==id){o.n++;o.g+=s.total;o.m[s.m]+=s.total}refs(s).forEach(r=>{if(r.shift==id){o.r+=r.amt;o.m[r.m]-=r.amt}})});return o}
+const lowL=()=>S.prod.filter(p=>p.stock<=S.set.low);
+
+/* ---------- render ---------- */
+function render(){
+ if(!U)return $('#app').innerHTML=`<div style="margin:auto;width:300px;display:grid;gap:10px;text-align:center"><img src="assets/logo-emblem.png" style="height:80px;margin:auto"><h3 style="margin:0">${esc(S.set.store)} POS</h3><div class="seg">${['kasir','admin'].map(r=>`<button class="${lg==r?'on':''}" onclick="lg='${r}';render()">${r=='kasir'?'Kasir':'Admin / Owner'}</button>`).join('')}</div><input id="pin" type="password" inputmode="numeric" placeholder="PIN" onkeydown="if(event.key=='Enter')login()" autofocus><button class="b p" onclick="login()">Masuk</button><small class="mut">PIN awal: Kasir 1111 · Admin 2222</small></div>`;
+ const lo=lowL().length,tabs=[['pos','Kasir'],['held','Tagihan'+(S.held.length?` (${S.held.length})`:'')],['hist','Riwayat'],...(U=='admin'?[['rep','Laporan'],['set','Pengaturan']]:[])];
+ $('#app').innerHTML=`<header><img src="assets/logo-emblem.png"><nav>${tabs.map(([k,l])=>`<button class="${tab==k?'on':''}" onclick="tab='${k}';render()">${l}</button>`).join('')}</nav>
+ ${lo?`<button class="pill lo" onclick="lowM()">${lo} stok menipis</button>`:''}
+ <button class="pill" onclick="printerM()">Printer: ${PR?esc(PR.name):'belum terhubung'}</button>
+ <button class="pill" onclick="${S.shift?'closeShiftM()':'shiftM()'}">${S.shift?'Shift buka '+tm(S.shift.id)+' · Tutup':'Buka shift'}</button>
+ <span class="pill"><span class="dot ${navigator.onLine?'':'x'}"></span>${navigator.onLine?'Online':'Offline'}</span>
+ <button class="pill" onclick="U=null;cart=[];render()">${U} · Keluar</button></header>
+ <main class="${tab=='pos'?'':'one'}">${{pos:posH,held:heldH,hist:histH,rep:repH,set:setH}[tab]()}</main>`;
+ if(tab=='pos'){rP();rC()}
+}
+function login(){const v=$('#pin').value;if(v==S.set.pins[lg]){U=lg;tab='pos';render()}else toast('PIN salah')}
+function posH(){const cs=[...new Set(S.prod.map(p=>p.cat))];return`<section class="L"><div class="bar"><input id="q" placeholder="Cari produk (Enter = tambah yang pertama)" value="${esc(q)}" oninput="q=this.value;rP()" onkeydown="if(event.key=='Enter')addFirst()"><div id="cats">${['',...cs].map(c=>`<button class="chip ${cat==c?'on':''}" onclick="cat='${esc(c)}';render()">${c||'Semua'}</button>`).join('')}</div></div><div id="pg" class="pg"></div></section><aside id="cp"></aside>`}
+const fl=()=>S.prod.filter(p=>(!cat||p.cat==cat)&&p.name.toLowerCase().includes(q.toLowerCase()));
+function rP(){$('#pg').innerHTML=fl().map(p=>`<button class="pc" onclick="add('${p.id}')" ${p.stock<1?'disabled':''}>${p.img?`<img src="assets/${p.img}" alt="" onerror="this.style.visibility='hidden'">`:'<img alt="">'}<b>${esc(p.name)}</b><span>${R(p.price)}</span><i class="${p.stock<=S.set.low?'lo':''}">${p.stock<1?'Habis':'Stok '+p.stock}</i></button>`).join('')||'<p class="mut">Produk tidak ditemukan</p>'}
+function addFirst(){const p=fl().find(p=>p.stock>0);p&&add(p.id)}
+function add(id){const p=S.prod.find(x=>x.id==id),i=cart.find(x=>x.id==id);if((i?i.qty:0)+1>p.stock)return toast('Stok '+p.name+' tidak cukup');i?i.qty++:cart.push({id,name:p.name,price:p.price,qty:1});rC()}
+function ch(id,n){const i=cart.find(x=>x.id==id),p=S.prod.find(x=>x.id==id);if(i.qty+n>p.stock)return toast('Stok tidak cukup');i.qty+=n;if(i.qty<1)cart=cart.filter(x=>x!=i);rC()}
+function rC(){$('#cp').innerHTML=`<div class="ch"><b>Pesanan</b><button class="lk" onclick="cart=[];rC()">Kosongkan</button></div><div id="cl">${cart.map(i=>`<div class="ci"><div><b>${esc(i.name)}</b><small>${R(i.price)}</small></div><div class="st"><button onclick="ch('${i.id}',-1)">−</button><b>${i.qty}</b><button onclick="ch('${i.id}',1)">+</button></div><span class="lt">${R(i.price*i.qty)}</span></div>`).join('')||'<p class="mut" style="text-align:center;margin-top:40px">Belum ada pesanan</p>'}</div>
+<div class="ctl"><select onchange="d.t=this.value;rT()"><option value="%" ${d.t=='%'?'selected':''}>Diskon %</option><option value="rp" ${d.t=='rp'?'selected':''}>Diskon Rp</option></select><input type="number" min="0" value="${d.v||''}" placeholder="0" oninput="d.v=+this.value;rT()"><label><input type="checkbox" ${tx?'checked':''} onchange="tx=this.checked;rT()"> PPN ${S.set.tax}%</label></div><div id="tt"></div>
+<div class="acts"><button class="b" onclick="hold()">Simpan</button><button class="b" onclick="splitM()">Pisah</button><button class="b p" id="pb" onclick="openPay(cart,d,tx,()=>{cart=[];d={t:'%',v:0};render()})"></button></div>`;rT()}
+function rT(){const c=calc(cart,d,tx);$('#tt').innerHTML=`<div class="row"><span>Subtotal</span><span>${R(c.sub)}</span></div>${c.disc?`<div class="row"><span>Diskon</span><span>−${R(c.disc)}</span></div>`:''}${c.tax?`<div class="row"><span>PPN</span><span>${R(c.tax)}</span></div>`:''}<div class="row"><span>Total</span><span>${R(c.total)}</span></div>`;const b=$('#pb');b.textContent='Bayar '+(cart.length?R(c.total):'');b.disabled=!cart.length}
+
+/* ---------- hold / split ---------- */
+function hold(){if(!cart.length)return;modal(`<h3>Simpan tagihan</h3><input id="hl" placeholder="Nama / nomor meja" autofocus onkeydown="if(event.key=='Enter')doHold()"><div class="acts"><button class="b" onclick="closeM()">Batal</button><button class="b p" onclick="doHold()">Simpan</button></div>`)}
+function doHold(){S.held.push({id:Date.now(),label:$('#hl').value||'Tanpa nama',items:cart,d,tx});cart=[];d={t:'%',v:0};save();closeM();render();toast('Tagihan disimpan')}
+function heldH(){return S.held.length?S.held.map(h=>{const c=calc(h.items,h.d,h.tx);return`<div class="card"><div class="row"><b>${esc(h.label)}</b><span>${R(c.total)}</span></div><div class="mut">${h.items.map(i=>`${i.qty}× ${esc(i.name)}`).join(', ')} · ${tm(h.id)}</div><div class="acts"><button class="b d" onclick="S.held=S.held.filter(x=>x.id!=${h.id});save();render()">Hapus</button><button class="b p" onclick="openHeld(${h.id})">Buka</button></div></div>`}).join(''):'<p class="mut">Tidak ada tagihan tersimpan.</p>'}
+function openHeld(id){if(cart.length)return toast('Simpan / kosongkan pesanan aktif dulu');const h=S.held.find(x=>x.id==id);cart=h.items;d=h.d;tx=h.tx;S.held=S.held.filter(x=>x!=h);save();tab='pos';render()}
+function splitM(){if(cart.length<1)return;SP={};splitV()}
+function splitV(){const mv=cart.filter(i=>SP[i.id]).map(i=>({...i,qty:SP[i.id]})),c=calc(mv,{t:'%',v:0},tx);modal(`<h3>Pisah tagihan</h3><p class="mut" style="margin:0">Pilih item untuk dibayar sekarang. Sisanya tetap di pesanan. Diskon tidak ikut dipisah.</p>${cart.map(i=>`<div class="r2"><span>${esc(i.name)} <small class="mut">dari ${i.qty}</small></span><span class="st"><button onclick="sp('${i.id}',-1)">−</button><b>${SP[i.id]||0}</b><button onclick="sp('${i.id}',1)">+</button></span></div>`).join('')}<div class="row"><span>Total bagian ini</span><b>${R(c.total)}</b></div><div class="acts"><button class="b" onclick="closeM()">Batal</button><button class="b p" ${mv.length?'':'disabled'} onclick="splitPay()">Bayar bagian ini</button></div>`)}
+function sp(id,n){const i=cart.find(x=>x.id==id);SP[id]=Math.max(0,Math.min(i.qty,(SP[id]||0)+n));splitV()}
+function splitPay(){const mv=cart.filter(i=>SP[i.id]).map(i=>({...i,qty:SP[i.id]}));openPay(mv,{t:'%',v:0},tx,()=>{mv.forEach(m=>{const i=cart.find(x=>x.id==m.id);i.qty-=m.qty});cart=cart.filter(i=>i.qty>0);render()})}
+
+/* ---------- shift ---------- */
+function shiftM(){modal(`<h3>Buka shift</h3><input id="oc" type="number" inputmode="numeric" placeholder="Modal kas awal (Rp)" autofocus><div class="acts"><button class="b" onclick="closeM()">Batal</button><button class="b p" onclick="openShift()">Buka</button></div>`)}
+function openShift(){S.shift={id:Date.now(),open:+$('#oc').value||0,by:U};save();closeM();render();toast('Shift dibuka')}
+function closeShiftM(){const sh=S.shift,s=shS(sh.id),exp=sh.open+s.m.tunai;modal(`<h3>Tutup shift</h3><div class="row"><span>Transaksi</span><b>${s.n}</b></div><div class="row"><span>Penjualan kotor</span><b>${R(s.g)}</b></div><div class="row"><span>Retur / void</span><b>−${R(s.r)}</b></div><div class="row"><span>Tunai bersih</span><span>${R(s.m.tunai)}</span></div><div class="row"><span>QRIS</span><span>${R(s.m.qris)}</span></div><div class="row"><span>Kartu/Transfer</span><span>${R(s.m.kartu)}</span></div><div class="row"><span>Kas awal</span><span>${R(sh.open)}</span></div><div class="row"><span>Kas seharusnya</span><b>${R(exp)}</b></div><input id="cc" type="number" inputmode="numeric" placeholder="Hitung uang di laci (Rp)" oninput="$('#cd').textContent=this.value===''?'-':R(this.value-${exp})"><div class="row"><span>Selisih</span><b id="cd">-</b></div><div class="acts"><button class="b" onclick="closeM()">Batal</button><button class="b p" onclick="closeShift(${exp})">Tutup & cetak</button></div>`)}
+function closeShift(exp){const sh=S.shift,c=+$('#cc').value;if($('#cc').value==='')return toast('Isi uang di laci');Object.assign(sh,{end:Date.now(),counted:c,exp,diff:c-exp,st:shS(sh.id)});S.shifts.push(sh);S.shift=null;save();closeM();printL(recapL(sh));render();toast('Shift ditutup')}
+
+/* ---------- pembayaran ---------- */
+function openPay(items,dd,t,done){if(!S.shift)return shiftM();if(!items.length)return;PY={items,d:{...dd},tx:t,done,m:'tunai',c:calc(items,dd,t),wa:''};payM()}
+function payM(){const c=PY.c,qk=[...new Set([c.total,Math.ceil(c.total/10000)*10000,Math.ceil(c.total/50000)*50000,100000].filter(x=>x>=c.total))].slice(0,4);
+ modal(`<h3>Pembayaran</h3><div class="big">${R(c.total)}</div><div class="seg">${[['tunai','Tunai'],['qris','QRIS'],['kartu','Kartu/Transfer']].map(([k,l])=>`<button class="${PY.m==k?'on':''}" onclick="PY.m='${k}';payM()">${l}</button>`).join('')}</div>
+ ${PY.m=='tunai'?`<input id="cash" type="number" inputmode="numeric" placeholder="Uang diterima" oninput="chgC()" onkeydown="if(event.key=='Enter')fin()" autofocus><div class="quick">${qk.map(v=>`<button class="b s" onclick="$('#cash').value=${v};chgC()">${v==c.total?'Uang pas':nf(v)}</button>`).join('')}</div><div class="row"><span>Kembalian</span><b id="chg">-</b></div>`:`<input id="ref" placeholder="${PY.m=='qris'?'Ref. QRIS (opsional)':'No. ref / 4 digit kartu'}"><p class="mut" style="margin:0">${PY.m=='qris'?'Pelanggan scan QRIS toko, konfirmasi setelah dana masuk.':'Konfirmasi setelah transaksi EDC / transfer berhasil.'}</p>`}
+ <input placeholder="No. WhatsApp pelanggan (opsional)" inputmode="tel" value="${esc(PY.wa)}" oninput="PY.wa=this.value"><div class="acts"><button class="b" onclick="closeM()">Batal</button><button class="b p" onclick="fin()">Bayar & cetak</button></div>`)}
+function chgC(){const v=+$('#cash').value,t=PY.c.total;$('#chg').textContent=v>=t?R(v-t):'Kurang '+R(t-v)}
+function fin(){const c=PY.c;let paid=c.total,ch=0;if(PY.m=='tunai'){paid=+$('#cash').value||0;if(paid<c.total)return toast('Uang kurang');ch=paid-c.total}
+ const sale={no:'SG'+day(Date.now()).replace(/-/g,'').slice(2)+'-'+String(S.seq++).padStart(4,'0'),ts:Date.now(),items:PY.items.map(i=>({...i})),d:PY.d,tx:PY.tx,...c,m:PY.m,paid,ch,ref:$('#ref')?.value||'',by:U,shift:S.shift.id,wa:PY.wa};
+ const lows=[];PY.items.forEach(i=>{const p=S.prod.find(x=>x.id==i.id);p.stock-=i.qty;if(p.stock<=S.set.low)lows.push(`${p.name} (${p.stock})`)});
+ S.sales.unshift(sale);save();PY.done();closeM();doneM(sale);if(S.set.auto)printSale(sale,true);if(lows.length)setTimeout(()=>toast('Stok menipis: '+lows.join(', ')),400)}
+function doneM(s){modal(`<h3>Transaksi berhasil</h3><div class="row"><span>${s.no}</span><b>${R(s.total)}</b></div>${s.m=='tunai'?`<div class="big">Kembali ${R(s.ch)}</div>`:''}<div class="acts"><button class="b" onclick="printSale(S.sales.find(x=>x.no=='${s.no}'))">Cetak struk</button><button class="b" onclick="wa('${s.no}')">WhatsApp</button></div><button class="b p" onclick="closeM()">Selesai</button>`)}
+
+/* ---------- struk & printer ---------- */
+function rcL(s){const W=S.set.w,L=[],c=(t,b)=>L.push({t,c:1,b}),l=t=>L.push({t}),sp=()=>l('-'.repeat(W)),lr=(a,b)=>String(a).slice(0,Math.max(0,W-String(b).length-1)).padEnd(W-String(b).length)+b;
+ c(S.set.store,1);S.set.addr&&c(S.set.addr);sp();l(lr(s.no,tm(s.ts)));l(lr(new Date(s.ts).toLocaleDateString('id-ID'),'Kasir: '+s.by));sp();
+ s.items.forEach(i=>{l(i.name);l(lr(`  ${i.qty} x ${nf(i.price)}`,nf(i.qty*i.price)))});sp();
+ l(lr('Subtotal',nf(s.sub)));s.disc&&l(lr('Diskon','-'+nf(s.disc)));s.tax&&l(lr(`PPN ${S.set.tax}%`,nf(s.tax)));L.push({t:lr('TOTAL',nf(s.total)),b:1});
+ l(lr({tunai:'Tunai',qris:'QRIS',kartu:'Kartu/Transfer'}[s.m],nf(s.paid)));s.m=='tunai'&&l(lr('Kembali',nf(s.ch)));sp();c('Terima kasih');c('Sampai jumpa lagi');return L}
+function recapL(sh){const W=S.set.w,L=[],c=(t,b)=>L.push({t,c:1,b}),l=t=>L.push({t}),lr=(a,b)=>String(a).padEnd(W-String(b).length)+b,s=sh.st;
+ c(S.set.store,1);c('REKAP TUTUP KASIR',1);l('-'.repeat(W));l(lr('Buka',dts(sh.id)));l(lr('Tutup',dts(sh.end)));l(lr('Kasir',sh.by));l('-'.repeat(W));l(lr('Transaksi',s.n));l(lr('Penjualan',nf(s.g)));l(lr('Retur/void','-'+nf(s.r)));l(lr('Tunai',nf(s.m.tunai)));l(lr('QRIS',nf(s.m.qris)));l(lr('Kartu/Transfer',nf(s.m.kartu)));l('-'.repeat(W));l(lr('Kas awal',nf(sh.open)));l(lr('Kas seharusnya',nf(sh.exp)));l(lr('Kas dihitung',nf(sh.counted)));L.push({t:lr('Selisih',nf(sh.diff)),b:1});return L}
+const asc=t=>t.normalize('NFD').replace(/[^\x20-\x7e]/g,'');
+function bytes(L){const e=new TextEncoder(),o=[27,64];L.forEach(l=>o.push(27,97,l.c?1:0,27,69,l.b?1:0,...e.encode(asc(l.t)),10));o.push(27,69,0,27,97,0,10,10,10,29,86,66,0);return new Uint8Array(o)}
+async function printL(L,auto){if(PR){try{await PR.w(bytes(L));return}catch(e){toast('Gagal cetak: '+e.message);PR=null;render();return}}
+ if(auto)return toast('Printer belum terhubung — tekan "Cetak struk"');$('#rc').textContent=L.map(x=>x.t).join('\n');print()}
+const printSale=(s,a)=>printL(rcL(s),a);
+function wa(no){const s=S.sales.find(x=>x.no==no);let p=s.wa||prompt('No. WhatsApp pelanggan (cth 0812xxxx)')||'';p=p.replace(/\D/g,'');if(!p)return;if(p[0]=='0')p='62'+p.slice(1);s.wa=p;save();window.open('https://wa.me/'+p+'?text='+encodeURIComponent(rcL(s).map(x=>x.t).join('\n')),'_blank')}
+async function conn(k){try{
+ if(k=='serial'){const p=await navigator.serial.requestPort();await p.open({baudRate:9600});const w=p.writable.getWriter();PR={name:'Serial/BT',w:b=>w.write(b)}}
+ if(k=='usb'){const v=await navigator.usb.requestDevice({filters:[]});await v.open();if(!v.configuration)await v.selectConfiguration(1);let ifc,ep;for(const i of v.configuration.interfaces)for(const a of i.alternates){const e=a.endpoints.find(e=>e.direction=='out'&&e.type=='bulk');if(e){ifc=i;ep=e}}await v.claimInterface(ifc.interfaceNumber);PR={name:v.productName||'USB',w:b=>v.transferOut(ep.endpointNumber,b)}}
+ if(k=='ble'){const v=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:['000018f0-0000-1000-8000-00805f9b34fb','e7810a71-73ae-499d-8c15-faa9aef0c3f2','49535343-fe7d-4ae5-8fa9-9fafd205e455','0000ff00-0000-1000-8000-00805f9b34fb']}),g=await v.gatt.connect();let ch;for(const s of await g.getPrimaryServices())for(const c of await s.getCharacteristics())if(!ch&&(c.properties.write||c.properties.writeWithoutResponse))ch=c;PR={name:v.name||'Bluetooth',w:async b=>{for(let i=0;i<b.length;i+=100){const x=b.slice(i,i+100);ch.properties.writeWithoutResponse?await ch.writeValueWithoutResponse(x):await ch.writeValue(x)}}}}
+ closeM();render();toast('Printer terhubung')}catch(e){toast('Gagal: '+e.message)}}
+function printerM(){modal(`<h3>Printer struk</h3><p class="mut" style="margin:0">${PR?'Terhubung: '+esc(PR.name):'Belum terhubung. Pilih jenis koneksi printer thermal ESC/POS Anda.'}</p>${'serial'in navigator?'<button class="b" onclick="conn(\'serial\')">USB / Bluetooth classic (Serial)</button>':''}${'usb'in navigator?'<button class="b" onclick="conn(\'usb\')">USB langsung (WebUSB)</button>':''}${'bluetooth'in navigator?'<button class="b" onclick="conn(\'ble\')">Bluetooth LE</button>':''}${'serial'in navigator||'usb'in navigator||'bluetooth'in navigator?'':'<p class="mut">Browser ini tidak mendukung. Gunakan Chrome / Edge.</p>'}<button class="b" onclick="printL([{t:S.set.store,c:1,b:1},{t:'Tes cetak OK',c:1}])">Tes cetak</button><button class="b" onclick="closeM()">Tutup</button>`)}
+function lowM(){modal(`<h3>Stok menipis</h3>${lowL().map(p=>`<div class="r2"><span>${esc(p.name)}</span><b class="${p.stock<1?'':''}">${p.stock<1?'Habis':p.stock}</b></div>`).join('')}<button class="b" onclick="closeM()">Tutup</button>`)}
+
+/* ---------- riwayat, retur, void ---------- */
+function histH(){return`<h3>Riwayat transaksi</h3>`+(S.sales.slice(0,60).map(s=>{const rf=refs(s).reduce((a,r)=>a+r.amt,0);return`<div class="card"><div class="row"><b>${s.no}</b><b>${R(s.total)}</b></div><div class="mut">${dts(s.ts)} · ${s.m} · ${s.by} ${s.void?'<span class="badge v">VOID</span>':rf?`<span class="badge v">Retur ${R(rf)}</span>`:''}</div><div class="mut">${s.items.map(i=>`${i.qty}× ${esc(i.name)}`).join(', ')}</div><div class="acts"><button class="b s" onclick="printSale(S.sales.find(x=>x.no=='${s.no}'))">Struk</button><button class="b s" onclick="wa('${s.no}')">WhatsApp</button>${s.void?'':`<button class="b s d" onclick="retM('${s.no}')">Retur</button><button class="b s d" onclick="voidM('${s.no}')">Void</button>`}</div></div>`}).join('')||'<p class="mut">Belum ada transaksi.</p>')}
+function needA(f){if(U=='admin')return f();window._f=f;modal(`<h3>Otorisasi Admin</h3><p class="mut" style="margin:0">Retur / void perlu PIN admin.</p><input id="ap" type="password" inputmode="numeric" placeholder="PIN Admin" autofocus onkeydown="if(event.key=='Enter')okA()"><div class="acts"><button class="b" onclick="closeM()">Batal</button><button class="b p" onclick="okA()">OK</button></div>`)}
+function okA(){if($('#ap').value==S.set.pins.admin){closeM();window._f()}else toast('PIN salah')}
+const sOf=no=>S.sales.find(x=>x.no==no);
+function retM(no){if(!S.shift)return shiftM();needA(()=>{RT={s:sOf(no),q:{}};retV()})}
+const refAmt=()=>Math.round(RT.s.items.reduce((a,i)=>a+i.price*(RT.q[i.id]||0),0)*RT.s.total/RT.s.sub);
+function retV(){const s=RT.s,rows=s.items.map(i=>{const left=i.qty-retQ(s,i.id);return left>0?`<div class="r2"><span>${esc(i.name)} <small class="mut">sisa ${left}</small></span><span class="st"><button onclick="rq('${i.id}',-1,${left})">−</button><b>${RT.q[i.id]||0}</b><button onclick="rq('${i.id}',1,${left})">+</button></span></div>`:''}).join('');
+ modal(`<h3>Retur ${s.no}</h3>${rows||'<p class="mut">Semua item sudah diretur.</p>'}<div class="row"><span>Refund</span><b>${R(refAmt())}</b></div><div class="acts"><button class="b" onclick="closeM()">Batal</button><button class="b p" onclick="doRet()">Proses retur</button></div>`)}
+function rq(id,n,max){RT.q[id]=Math.max(0,Math.min(max,(RT.q[id]||0)+n));retV()}
+function doRet(){const items=Object.entries(RT.q).filter(([,v])=>v>0).map(([id,qty])=>({id,qty}));if(!items.length)return toast('Pilih item');const s=RT.s;(s.ret=s.ret||[]).push({ts:Date.now(),items,amt:refAmt(),shift:S.shift.id,by:U});items.forEach(i=>{const p=S.prod.find(x=>x.id==i.id);p&&(p.stock+=i.qty)});save();closeM();render();toast('Retur diproses')}
+function voidM(no){if(!S.shift)return shiftM();const s=sOf(no);if(s.ret?.length)return toast('Sudah ada retur, tidak bisa void');needA(()=>modal(`<h3>Void ${s.no}?</h3><p class="mut" style="margin:0">Transaksi dibatalkan, stok dikembalikan, ${R(s.total)} dicatat sebagai refund.</p><div class="acts"><button class="b" onclick="closeM()">Batal</button><button class="b p" onclick="doVoid('${no}')">Void</button></div>`))}
+function doVoid(no){const s=sOf(no);s.void={ts:Date.now(),by:U,shift:S.shift.id};s.items.forEach(i=>{const p=S.prod.find(x=>x.id==i.id);p&&(p.stock+=i.qty)});save();closeM();render();toast('Transaksi di-void')}
+
+/* ---------- laporan ---------- */
+function repH(){const ss=S.sales.filter(s=>day(s.ts)==rpD),o={n:0,g:0,m:{tunai:0,qris:0,kartu:0}},top={};
+ ss.forEach(s=>{o.n++;o.g+=s.total;o.m[s.m]+=s.total;if(!s.void)s.items.forEach(i=>{const t=top[i.name]=top[i.name]||{q:0,v:0};const n=i.qty-retQ(s,i.id);t.q+=n;t.v+=n*i.price})});
+ let rf=0;S.sales.forEach(s=>refs(s).forEach(r=>{if(day(r.ts)==rpD){rf+=r.amt;o.m[r.m]-=r.amt}}));
+ const tl=Object.entries(top).sort((a,b)=>b[1].q-a[1].q).slice(0,5),mx=tl[0]?.[1].q||1,shs=S.shifts.filter(x=>day(x.id)==rpD);
+ return`<div class="ch"><h3 style="margin:0">Laporan harian</h3><input type="date" value="${rpD}" style="width:auto" onchange="rpD=this.value;render()"></div>
+ <div class="g2" style="margin-top:12px"><div class="card kpi"><span class="mut">Penjualan bersih</span><b>${R(o.g-rf)}</b></div><div class="card kpi"><span class="mut">Transaksi</span><b>${o.n}</b></div><div class="card kpi"><span class="mut">Retur / void</span><b>${R(rf)}</b></div></div>
+ <div class="g2"><div class="card kpi"><span class="mut">Tunai</span><b>${R(o.m.tunai)}</b></div><div class="card kpi"><span class="mut">QRIS</span><b>${R(o.m.qris)}</b></div><div class="card kpi"><span class="mut">Kartu/Transfer</span><b>${R(o.m.kartu)}</b></div></div>
+ <h2>Produk terlaris</h2><div class="card">${tl.map(([n,t])=>`<div style="margin:6px 0"><div class="row"><span>${esc(n)}</span><span>${t.q} terjual · ${R(t.v)}</span></div><div style="height:4px;background:var(--bg);border-radius:4px"><div style="height:4px;width:${t.q/mx*100}%;background:var(--hi);border-radius:4px"></div></div></div>`).join('')||'<span class="mut">Belum ada penjualan.</span>'}</div>
+ <h2>Rekap shift</h2><div class="card">${shs.map(x=>`<div class="row"><span>${tm(x.id)}–${tm(x.end)} · ${x.by}</span><span>${R(x.st.g-x.st.r)} · selisih ${R(x.diff)} <button class="b s" onclick="printL(recapL(S.shifts.find(y=>y.id==${x.id})))">Cetak</button></span></div>`).join('')||'<span class="mut">Belum ada shift yang ditutup.</span>'}</div>`}
+
+/* ---------- pengaturan ---------- */
+const ss=(k,v,n)=>{S.set[k]=n?+v:v;save()},sp2=(k,v)=>{S.set.pins[k]=v;save()},pu=(id,k,v)=>{const p=S.prod.find(x=>x.id==id);p[k]=['price','stock'].includes(k)?+v:v;save()};
+function setH(){const s=S.set;return`<h3>Pengaturan</h3><div class="card set">
+<div><label>Nama toko</label><input value="${esc(s.store)}" onchange="ss('store',this.value)"></div><div><label>Alamat / tagline</label><input value="${esc(s.addr)}" onchange="ss('addr',this.value)"></div>
+<div><label>PPN (%)</label><input type="number" value="${s.tax}" onchange="ss('tax',this.value,1)"></div><div><label>Batas stok menipis</label><input type="number" value="${s.low}" onchange="ss('low',this.value,1)"></div>
+<div><label>Lebar kertas</label><select onchange="ss('w',this.value,1)"><option value="32" ${s.w==32?'selected':''}>58 mm</option><option value="48" ${s.w==48?'selected':''}>80 mm</option></select></div>
+<div><label>Cetak otomatis setelah bayar</label><select onchange="S.set.auto=this.value=='1';save()"><option value="1" ${s.auto?'selected':''}>Ya</option><option value="0" ${s.auto?'':'selected'}>Tidak</option></select></div>
+<div><label>PIN Kasir</label><input value="${s.pins.kasir}" onchange="sp2('kasir',this.value)"></div><div><label>PIN Admin</label><input value="${s.pins.admin}" onchange="sp2('admin',this.value)"></div></div>
+<div class="ch"><h2 style="margin:0">Produk & stok</h2><button class="b s" onclick="S.prod.push({id:'p'+Date.now(),name:'Produk baru',cat:'Kopi',price:0,stock:0});save();render()">+ Tambah</button></div>
+<div class="card" style="overflow:auto"><table><tr><th>Nama</th><th>Kategori</th><th>Harga</th><th>Stok</th><th></th></tr>${S.prod.map(p=>`<tr><td><input value="${esc(p.name)}" onchange="pu('${p.id}','name',this.value)"></td><td><input value="${esc(p.cat)}" onchange="pu('${p.id}','cat',this.value)"></td><td><input type="number" value="${p.price}" onchange="pu('${p.id}','price',this.value)"></td><td><input type="number" value="${p.stock}" onchange="pu('${p.id}','stock',this.value)"></td><td><button class="b s d" onclick="if(confirm('Hapus produk?')){S.prod=S.prod.filter(x=>x.id!='${p.id}');save();render()}">×</button></td></tr>`).join('')}</table></div>`}
+
+addEventListener('online',render);addEventListener('offline',render);
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+render();
+</script></body></html>
